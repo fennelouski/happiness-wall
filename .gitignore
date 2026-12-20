@@ -1,0 +1,13 @@
+.DS_Store
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+*.mov
+*.mp4
+*.zip
+*.p8
+*.p12
+*.mobileprovision
+HappinessWall.xcodeproj/

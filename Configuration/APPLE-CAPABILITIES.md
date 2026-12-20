@@ -1,0 +1,12 @@
+# Apple signing, sync, and widget verification
+
+The app is offline-first. No real notes, location, calendar data, voice audio, CloudKit activity, or widget snapshots are used by the simulator demo. To record the demo, launch the visionOS simulator app with both `--demo-wall --tour-wall` and capture ~23 seconds. Use `--demo-wall` alone for interactive navigation.
+
+## Signing prerequisites
+The bundle IDs are proposed, not registered by this source work. Set the real development team in Xcode. Verify app and per-platform widget IDs in Apple Developer before creating provisioning profiles, registering or using an iCloud container, or making an App Store Connect record. If identifiers change, update project.yml, the iCloud/app-group entitlements, and the matching source constants together. Each corresponding app and widget extension must be signed with the same App Group membership. Watch is an independent app with its own bundle prefix and a complication widget; full spatial WidgetKit support needs visionOS 26 or newer. The main visionOS app is deployable back to 2.0; confirm version constraints during archive.
+
+- Private container: `iCloud.com.nathanfennel.happinesswall`, CloudKit service, not a public database.
+- Widget app group: `group.com.nathanfennel.happinesswall`. Only the newest note's text (up to 500 characters), color, and date are written there; calendar/location context never goes in the widget file.
+- CloudKit schema: private default zone, record type `WallMoment`, Bytes field `payload`, queryable record name, UUID as record identifier. Initialize in development and deploy schema to production before a signed release. This source does not create entitlements on an account or publish a schema. On unsigned builds, leave iCloud disabled.
+- The app asks before first enabling iCloud, syncs saved notes only, retries on the next normal pass after unavailable network, and refuses writes if the signed-in user differs from the previously bound account. Disabling sync preserves local and already-synced cloud notes. No telemetry or non-Apple hosting.
+- Device test: save a harmless note with iCloud off and test relaunch; enable on two signed-in devices and verify exact note IDs, Unicode text, duplicates, background/reconnect recovery, and no upload after disabling or changing account. Install the corresponding small widget or watch complication and verify it refreshes without exposing location or events. Test macOS sandbox permissions, archive validation and the macOS app-group selection with a real provisioned team.

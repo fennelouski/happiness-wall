@@ -1,0 +1,130 @@
+name: HappinessWall
+options:
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: Happiness Wall
+    MARKETING_VERSION: '1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    SWIFT_EMIT_LOC_STRINGS: YES
+    CODE_SIGN_STYLE: Automatic
+targetTemplates:
+  wall:
+    type: application
+    sources:
+      - path: App
+      - path: Integrations
+        optional: true
+        excludes: ["*.md"]
+      - path: Spatial
+        optional: true
+        excludes: ["*.md"]
+      - path: Resources
+        optional: true
+    settings:
+      base:
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Dictate a note for your Happiness Wall.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Transcribe your spoken memory into a note.
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: Pick a calendar event to attach to a note.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Add a place to a note when you ask for it.
+        CODE_SIGN_ENTITLEMENTS: Configuration/App.entitlements
+  wallWidget:
+    type: app-extension
+    sources:
+      - path: Widget
+      - path: App/WallWidgetBridge.swift
+      - path: Resources/Localizable.xcstrings
+    settings:
+      base:
+        INFOPLIST_FILE: Configuration/WidgetInfo.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Happiness Wall
+        CODE_SIGN_ENTITLEMENTS: Configuration/Widget.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+targets:
+  HappinessWall:
+    templates: [wall]
+    dependencies:
+      - target: HappinessWallWidget
+        embed: true
+    platform: iOS
+    deploymentTarget: '18.0'
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: '1,2'
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: WallIcon
+  HappinessWallMac:
+    templates: [wall]
+    dependencies:
+      - target: HappinessWallMacWidget
+        embed: true
+    platform: macOS
+    deploymentTarget: '15.0'
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: WallIconMac
+        CODE_SIGN_ENTITLEMENTS: Configuration/MacApp.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall
+  HappinessWallVision:
+    templates: [wall]
+    dependencies:
+      - target: HappinessWallVisionWidget
+        embed: true
+    platform: visionOS
+    deploymentTarget: '2.0'
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall
+        TARGETED_DEVICE_FAMILY: '7'
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: WallIconVision
+        INFOPLIST_KEY_NSWorldSensingUsageDescription: Detect a physical wall only when you choose to place your notes there.
+  HappinessWallWatch:
+    templates: [wall]
+    dependencies:
+      - target: HappinessWallWatchWidget
+        embed: true
+    platform: watchOS
+    deploymentTarget: '11.0'
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall.watchkitapp
+        ASSETCATALOG_COMPILER_APPICON_NAME: WallIconWatch
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+  HappinessWallWidget:
+    templates: [wallWidget]
+    platform: iOS
+    deploymentTarget: '18.0'
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: '1,2'
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall.widget
+  HappinessWallMacWidget:
+    templates: [wallWidget]
+    platform: macOS
+    deploymentTarget: '15.0'
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Configuration/MacWidget.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall.widget
+  HappinessWallVisionWidget:
+    templates: [wallWidget]
+    platform: visionOS
+    deploymentTarget: '26.0'
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: '7'
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall.widget
+  HappinessWallWatchWidget:
+    templates: [wallWidget]
+    platform: watchOS
+    deploymentTarget: '11.0'
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall.watchkitapp.widget
