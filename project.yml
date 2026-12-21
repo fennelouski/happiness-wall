@@ -55,6 +55,7 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: '1,2'
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.happinesswall
+        INFOPLIST_KEY_CFBundleDisplayName: JoyWall
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: WallIcon
